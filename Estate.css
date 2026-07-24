@@ -1,0 +1,893 @@
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background-color: rgba(0, 33, 71, 0.92); /* Semi-transparent Navy */
+    backdrop-filter: blur(12px); /* Glassmorphism effect */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #d4af37; /* Gold accent */
+}
+
+/* Auth UI Styles */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.profile-pic {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-name {
+    color: white;
+    font-weight: 500;
+}
+
+.logout-btn {
+    background-color: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.logout-btn:hover {
+    background-color: #d4af37;
+    color: #002147;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0, 33, 71, 0.7), rgba(0, 33, 71, 0.7)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80') center/cover;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 0 1rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Trust Metrics (Stats Section) */
+.stats-section {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, #002147 0%, #001226 100%);
+    color: white;
+    padding: 3rem 5%;
+    margin-top: -50px;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 1rem;
+    min-width: 200px;
+    transition: transform 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-5px);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    color: #d4af37;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 15px rgba(212, 175, 55, 0.3);
+}
+
+.stat-label {
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #e9ecef;
+}
+
+/* Portfolio Toggle Tabs */
+.portfolio-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 4rem 5% 0;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 0;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #888;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: -2px;
+    outline: none;
+    position: relative;
+}
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background-color: #d4af37;
+    transition: width 0.3s ease;
+}
+
+.tab-btn.active, .tab-btn:hover {
+    color: #002147;
+}
+
+.tab-btn.active::after, .tab-btn:hover::after {
+    width: 100%;
+}
+
+/* AI Search Button Container */
+.ai-search-container {
+    text-align: center;
+    padding: 2rem 5% 0;
+}
+
+#ai-search-btn {
+    background: linear-gradient(135deg, #002147 0%, #001226 100%);
+    color: white;
+    margin-top: 0.5rem;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+#ai-search-btn:hover {
+    color: #d4af37;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 33, 71, 0.3);
+}
+
+/* Property Listings */
+.property-listings {
+    padding: 4rem 5%;
+}
+
+.price-banner {
+    max-width: 980px;
+    margin: 0 auto 2rem;
+    padding: 1rem 1.5rem;
+    border-radius: 14px;
+    background: rgba(212, 175, 55, 0.12);
+    color: #001226;
+    font-size: 1.05rem;
+    text-align: center;
+    border: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+/* City Folders / Filters */
+.city-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.city-btn {
+    background-color: transparent;
+    border: 2px solid #002147;
+    color: #002147;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.city-btn.active, .city-btn:hover {
+    background-color: #002147;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 33, 71, 0.2);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+/* Animations for Dynamically Loaded Cards */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Property Cards */
+.property-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    animation: fadeInUp 0.6s ease-out backwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 33, 71, 0.12);
+}
+
+.property-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.property-card:hover .property-image {
+    transform: scale(1.08);
+}
+
+.property-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+}
+
+.property-price {
+    color: #002147;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.property-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.property-location {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.property-specs {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.property-desc {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0.9rem 1.2rem;
+    background: linear-gradient(135deg, #d4af37 0%, #bfa133 100%);
+    color: #002147;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+    margin-top: auto;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+}
+
+.loader, .error {
+    text-align: center;
+    grid-column: 1 / -1;
+    font-size: 1.2rem;
+    padding: 2rem;
+}
+
+.error {
+    color: #dc3545;
+}
+
+/* Capital Markets Section */
+.market-listings {
+    padding: 4rem 5%;
+    background-color: #f8f9fa;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    animation: marketSlideshow 15s infinite;
+}
+
+@keyframes marketSlideshow {
+    0%, 25% { background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1920&q=80'); }
+    33%, 58% { background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=80'); }
+    66%, 91% { background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=80'); }
+    100% { background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1920&q=80'); }
+}
+
+.market-listings h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #002147;
+    font-size: 2.5rem;
+}
+
+.market-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    animation: fadeInUp 0.6s ease-out backwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.market-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 33, 71, 0.12);
+}
+
+.market-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.brokerage-services,
+.about-section {
+    padding: 4rem 5%;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 2rem;
+}
+
+.section-header h2,
+.about-content h2 {
+    color: #002147;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.section-header p,
+.about-content p {
+    color: #444;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.75rem;
+}
+
+.service-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 33, 71, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(0, 33, 71, 0.12);
+}
+
+.service-card h3 {
+    margin-bottom: 1rem;
+    color: #002147;
+    font-size: 1.3rem;
+}
+
+.service-card p {
+    color: #555;
+    line-height: 1.7;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-list {
+    list-style: none;
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+}
+
+.about-list li {
+    background: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    color: #444;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 33, 71, 0.08);
+}
+
+.market-desc {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.market-details {
+    font-size: 0.9rem;
+    color: #444;
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.market-details p {
+    margin-bottom: 0.3rem;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 33, 71, 0.75);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 2.5rem;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: #333;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #dc3545;
+}
+
+#modal-title {
+    color: #002147;
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+}
+
+#modal-body p {
+    margin-bottom: 0.5rem;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* AI Search Modal Styles */
+.search-modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 33, 71, 0.75);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.search-modal-content {
+    background-color: #f8f9fa;
+    max-height: 90vh;
+    width: min(780px, 100%);
+    padding: 2rem 2.5rem;
+    overflow-y: auto;
+    position: relative;
+    border-radius: 24px;
+    box-shadow: 0 24px 80px rgba(0, 33, 71, 0.18);
+}
+
+.search-modal-content h2 {
+    color: #002147;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.search-modal-content p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+#consultation-modal .search-modal-content {
+    max-width: 700px;
+    width: 90%;
+    padding: 2.5rem;
+    border-radius: 24px;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+    box-shadow: 0 25px 70px rgba(0, 33, 71, 0.18);
+    color: #122038;
+}
+
+#consultation-modal .search-modal-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+#consultation-modal .consultation-details {
+    background: #fff;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 33, 71, 0.08);
+    box-shadow: 0 14px 40px rgba(0, 33, 71, 0.08);
+    padding: 2rem;
+    margin-top: 1.5rem;
+    text-align: left;
+}
+
+#consultation-modal .consultation-details a.cta-btn {
+    display: block;
+    max-width: 240px;
+    margin: 1.5rem auto 0;
+}
+
+#consultation-modal .consultation-details p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #2d3a4d;
+}
+
+#consultation-modal .consultation-details a.cta-btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 1rem 2rem;
+}
+
+#consultation-modal .consultation-details strong {
+    color: #002147;
+}
+
+.search-filters {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+#ai-search-input, #ai-beds-filter {
+    padding: 1rem;
+    font-size: 1.1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#ai-search-input {
+    width: 100%;
+    max-width: 500px;
+}
+
+#ai-search-input:focus, #ai-beds-filter:focus {
+    border-color: #002147;
+    box-shadow: 0 0 10px rgba(0, 33, 71, 0.15);
+}
+
+#ai-results-container {
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+}
+
+.ai-placeholder {
+    grid-column: 1 / -1;
+    font-size: 1.2rem;
+    color: #888;
+}
+
+/* Call to Action Section */
+.cta-section {
+    background: linear-gradient(rgba(0, 33, 71, 0.9), rgba(0, 33, 71, 0.9)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80') center/cover;
+    color: white;
+    text-align: center;
+    padding: 5rem 5%;
+}
+
+.cta-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #d4af37;
+}
+
+.cta-section .cta-desc {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, #d4af37 0%, #bfa133 100%);
+    color: #002147;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.cta-btn:hover {
+    color: #001226;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+}
+
+.cta-btn {
+    margin-top: 1.25rem;
+}
+
+.contact-info {
+    margin-top: 4rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.contact-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem 2.5rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+}
+
+.contact-item strong {
+    color: #d4af37;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.contact-link {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 1rem 4%;
+        gap: 1rem;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .portfolio-tabs {
+        margin: 2.5rem 4% 0;
+    }
+
+    .ai-search-container,
+    .property-listings,
+    .brokerage-services,
+    .market-listings,
+    .about-section,
+    .cta-section {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .city-filters {
+        justify-content: center;
+    }
+
+    #ai-search-btn,
+    .cta-btn {
+        width: 100%;
+        padding: 1rem 1.2rem;
+    }
+
+    .search-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #ai-search-input,
+    #ai-beds-filter {
+        width: 100%;
+    }
+}
+
+.contact-link:hover {
+    color: #d4af37;
+}
+
+footer {
+    text-align: center;
+    padding: 3rem 5%;
+    background-color: #001226;
+    color: #fff;
+}
+
+.social-media {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    color: #e9ecef;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    width: 45px;
+    height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+
+.social-icon:hover {
+    color: #d4af37;
+    border-color: #d4af37;
+    background-color: rgba(212, 175, 55, 0.1);
+    transform: translateY(-2px);
+}

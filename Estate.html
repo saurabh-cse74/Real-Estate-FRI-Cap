@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRI Capitals Real Estate & Brokerage</title>
+    <link rel="stylesheet" href="Estate.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">FRI Capitals</div>
+        <nav class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#properties" onclick="switchTab('properties')">Properties</a></li>
+                <li><a href="#brokerage">Brokerage</a></li>
+                <li><a href="#markets" onclick="switchTab('markets')">Capital Markets</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div id="auth-container"></div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Find Your Dream Investment</h1>
+                <p>FRI Capitals is a real estate brokerage firm connected to premium investment portfolios and strategic property deals.</p>
+            </div>
+        </section>
+
+        <!-- Trust Metrics Section -->
+        <section class="stats-section">
+            <div class="stat-box">
+                <h3 class="stat-number">₹ 10 Lakh+</h3>
+                <p class="stat-label">Assets Under Management</p>
+            </div>
+            <div class="stat-box">
+                <h3 class="stat-number">18.5%</h3>
+                <p class="stat-label">Target Annual Return</p>
+            </div>
+            <div class="stat-box">
+                <h3 class="stat-number">3+</h3>
+                <p class="stat-label">Years of Experience</p>
+            </div>
+            <div class="stat-box">
+                <h3 class="stat-number">100+</h3>
+                <p class="stat-label">Supported Investors</p>
+            </div>
+        </section>
+
+        <!-- Portfolio Toggle Tabs -->
+        <div class="portfolio-tabs">
+            <button id="btn-properties" class="tab-btn active" onclick="switchTab('properties')">Real Estate Portfolio</button>
+            <button id="btn-markets" class="tab-btn" onclick="switchTab('markets')">Capital Markets Solutions</button>
+        </div>
+
+        <!-- AI Search Button -->
+        <div class="ai-search-container">
+            <button id="ai-search-btn" onclick="openSearchModal()">
+                <i class="fas fa-search"></i> Click for AI-Powered Search
+            </button>
+        </div>
+
+        <section id="properties" class="property-listings">
+            <div class="city-filters">
+                <button class="city-btn active" onclick="filterByCity('All')">All Cities</button>
+                <button class="city-btn" onclick="filterByCity('Noida')">Noida</button>
+                <button class="city-btn" onclick="filterByCity('Ghaziabad')">Ghaziabad</button>
+                <button class="city-btn" onclick="filterByCity('Lucknow')">Lucknow</button>
+                <button class="city-btn" onclick="filterByCity('Varanasi')">Varanasi</button>
+                <button class="city-btn" onclick="filterByCity('Meerut')">Meerut</button>
+            </div>
+            <div id="price-banner" class="price-banner">Flats starting from ₹40K in Varanasi; city prices vary by location.</div>
+
+            <div id="property-container" class="grid-container">
+                <div class="loader">Loading properties from API...</div>
+            </div>
+        </section>
+
+        <section id="brokerage" class="brokerage-services">
+            <div class="section-header">
+                <h2>Brokerage Services</h2>
+                <p>Our brokerage firm bridges your real estate portfolio with the right buyers, sellers, investors, and developers in high-growth markets.</p>
+            </div>
+            <div class="service-cards">
+                <article class="service-card">
+                    <h3>Property Brokerage</h3>
+                    <p>End-to-end brokerage support for buying, selling, and leasing premium residential and commercial assets.</p>
+                </article>
+                <article class="service-card">
+                    <h3>Investor Advisory</h3>
+                    <p>Personalized investment guidance for portfolio diversification, deal structuring, and exit planning.</p>
+                </article>
+                <article class="service-card">
+                    <h3>Deal Sourcing</h3>
+                    <p>Access off-market opportunities and exclusive listings across Noida, Ghaziabad, Lucknow, Varanasi, and Meerut.</p>
+                </article>
+                <article class="service-card">
+                    <h3>Transaction Support</h3>
+                    <p>A dedicated team handles negotiation, documentation, and closing so you can move confidently.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="markets" class="market-listings" style="display: none;">
+            <h2>Our Capital Markets</h2>
+            <!-- The JavaScript will inject capital market cards into this grid -->
+            <div id="market-container" class="grid-container">
+                <!-- Market cards go here -->
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section id="about" class="about-section">
+            <div class="about-content">
+                <h2>About FRI Capitals</h2>
+                <p>FRI Capitals is a full-service real estate brokerage and investment firm with deep local expertise in premium markets across Uttar Pradesh. We connect investors to high-quality assets, provide advisory services, and support every stage of the transaction.</p>
+                <ul class="about-list">
+                    <li>Trusted real estate brokerage for residential and commercial deals.</li>
+                    <li>Portfolio advisory, deal structuring, and boutique investor services.</li>
+                    <li>Direct access to curated properties and capital market opportunities.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact" class="cta-section">
+            <h2>Ready to Diversify Your Portfolio?</h2>
+            <p class="cta-desc">Speak with one of our principal advisors today to build a tailored investment strategy.</p>
+            <a href="#" onclick="openConsultationModal(event)" class="cta-btn">Schedule a Consultation</a>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <a href="mailto:contact@fricapitals.com" class="contact-link">contact@fricapitals.com</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Mobile</strong>
+                    <a href="tel:+917905576873" class="contact-link">+91 7905576873</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Address</strong>
+                    Varanasi, Uttar Pradesh
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-media">
+            <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com" target="_blank" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://youtube.com" target="_blank" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>&copy; 2026 FRI Capitals Real Estate. All rights reserved.</p>
+    </footer>
+
+    <!-- Modal for Capital Markets Details -->
+    <div id="market-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeMarketModal()">&times;</span>
+            <h2 id="modal-title"></h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- AI Search Modal -->
+    <div id="ai-search-modal" class="search-modal-overlay">
+        <div class="search-modal-content">
+            <span class="close-btn" onclick="closeSearchModal()">&times;</span>
+            <h2>AI Property Search</h2>
+            <p>Search by city, feature (e.g., "private garden"), or amenities.</p>
+            <div class="search-filters">
+                <input type="text" id="ai-search-input" placeholder="e.g., '4 bed apartment in Noida with pool'">
+                <select id="ai-beds-filter">
+                    <option value="0">Any Beds</option>
+                    <option value="2">2+ Beds</option>
+                    <option value="3">3+ Beds</option>
+                    <option value="4">4+ Beds</option>
+                </select>
+            </div>
+            <div id="ai-results-container" class="grid-container">
+                <p class="ai-placeholder">Search results will appear here.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="consultation-modal" class="search-modal-overlay">
+        <div class="search-modal-content">
+            <span class="close-btn" onclick="closeConsultationModal()">&times;</span>
+            <h2>Schedule Consultation</h2>
+            <p>Start a WhatsApp chat now for expert advice on real estate, investment financing, and one-to-one portfolio planning.</p>
+            <div class="consultation-details">
+                <p><strong>WhatsApp Number:</strong> <a href="https://wa.me/917905576873" target="_blank" rel="noopener noreferrer">+91 7905576873</a></p>
+                <p><strong>Expert Advice:</strong> Receive personalized guidance on property selection, financing, valuation, and investment returns.</p>
+                <p><strong>One-to-One Interaction:</strong> Book a private session to discuss every detail of your real estate and finance plan.</p>
+                <a href="https://wa.me/917905576873" target="_blank" rel="noopener noreferrer" class="cta-btn">Chat on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="Estate.js"></script>
+</body>
+</html>
